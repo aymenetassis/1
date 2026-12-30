@@ -1,0 +1,14 @@
+flowchart TD
+    Browser[Browser interface\nHTML + CSS + JavaScript]
+    API[Flask application\nHTTP API + validation]
+    Sim[ProducerConsumerSimulation\nPython threads + bounded deque]
+    Sync[empty / full / mutex\nSemaphores]
+    AI[AI assistant service\nCommand parser + optional Groq]
+    Fallback[Local educational fallback]
+    Browser -->|state / controls| API
+    API --> Sim
+    Sim <--> Sync
+    Browser -->|message + recent history| API
+    API --> AI
+    AI -->|no key or service error| Fallback
+    AI -->|reply / explicit command| API

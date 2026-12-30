@@ -1,0 +1,16 @@
+flowchart TD
+    Start([Worker begins]) --> WaitRun{Simulation running?}
+    WaitRun -- No --> WaitRun
+    WaitRun -- Yes --> Permit{Worker type?}
+    Permit -- Producer --> Empty[Acquire empty semaphore]
+    Permit -- Consumer --> Full[Acquire full semaphore]
+    Empty --> Mutex[Acquire mutex]
+    Full --> Mutex
+    Mutex --> Critical[Update shared FIFO buffer]
+    Critical --> Release[Release mutex]
+    Release --> Signal{Worker type?}
+    Signal -- Producer --> SignalFull[Release full]
+    Signal -- Consumer --> SignalEmpty[Release empty]
+    SignalFull --> Delay[Wait configured delay]
+    SignalEmpty --> Delay
+    Delay --> WaitRun
